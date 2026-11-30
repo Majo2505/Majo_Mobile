@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 
 @Composable
 expect fun CameraTextScanner(
+    isPaused: Boolean,
     onTextRecognized: (String) -> Unit,
     modifier: Modifier = Modifier
 )
