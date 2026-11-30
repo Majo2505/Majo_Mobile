@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -60,6 +61,8 @@ fun VisionScreen(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
+            // Deja espacio para los botones de navegacion del celular
+            .navigationBarsPadding()
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -99,6 +102,7 @@ fun VisionScreen(
                 VisionMode.CAMERA -> {
                     // Camara en vivo: cada texto que ML Kit encuentra se manda al ViewModel
                     CameraTextScanner(
+                        isPaused = state.isPaused,
                         onTextRecognized = { text -> viewModel.onEvent(VisionEvents.OnTextRecognized(text)) },
                         modifier = Modifier.fillMaxSize()
                     )
